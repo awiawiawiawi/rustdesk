@@ -23,8 +23,8 @@ class _Endpoint {
 }
 
 const List<_Endpoint> _endpoints = [
-  _Endpoint('http://10.0.44.170:21120', '10.0.44.170'),
-  _Endpoint('https://82.166.23.44', '82.166.23.44'),
+  _Endpoint('http://192.168.72.170:21120', '192.168.72.170'),
+  _Endpoint('https://62.0.85.70', '62.0.85.70'),
 ];
 
 class ConsoleDevicesPage extends StatefulWidget implements PageShape {
@@ -199,7 +199,7 @@ class _ConsoleDevicesPageState extends State<ConsoleDevicesPage> {
     // The technician is always inside our network (console reached internally).
     final ping = d['ping'] is Map ? d['ping'] as Map : null;
     final custInternal = ping != null && ping['internal'] == true;
-    final relay = custInternal ? '10.0.44.170' : '82.166.23.44';
+    final relay = custInternal ? '192.168.72.170' : '62.0.85.70';
     final target = '$id/r@$relay';
     connect(context, target, password: pw.isNotEmpty ? pw : 'RL123456');
   }
