@@ -2899,7 +2899,7 @@ impl LoginConfigHandler {
                     }
                 }
                 let key = args_map.remove("key").unwrap_or_default();
-                key.to_owned()
+                if key.is_empty() { config::RS_PUB_KEY.to_owned() } else { key.to_owned() }
             };
 
             // here we can check <id>/r@server
